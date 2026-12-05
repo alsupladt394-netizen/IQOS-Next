@@ -1,0 +1,76 @@
+name: IQOSCompanion
+options:
+  bundleIdPrefix: com.iqoscompanion
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_LANGUAGE: zh-Hans
+    INFOPLIST_KEY_CFBundleDisplayName: IQOS-Next
+
+targets:
+  IQOSCompanion:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: IQOSCompanion
+        excludes:
+          - Info.plist
+          - IQOSCompanion.entitlements
+      - path: Shared
+    entitlements:
+      path: IQOSCompanion/IQOSCompanion.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iqoscompanion.app
+        INFOPLIST_FILE: IQOSCompanion/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - target: IQOSCompanionWidget
+        embed: true
+
+  IQOSCompanionWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: IQOSCompanionWidget
+        excludes:
+          - Info.plist
+          - IQOSCompanionWidget.entitlements
+      - path: Shared
+    entitlements:
+      path: IQOSCompanionWidget/IQOSCompanionWidget.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iqoscompanion.app.widget
+        INFOPLIST_FILE: IQOSCompanionWidget/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+
+  IQOSCompanionTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: IQOSCompanionTests
+    dependencies:
+      - target: IQOSCompanion
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iqoscompanion.tests
+        GENERATE_INFOPLIST_FILE: YES
